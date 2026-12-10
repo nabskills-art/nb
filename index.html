@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="icon" href="blck.png">
+    <link rel="icon" href="nabweblogoWH.png">
+    <title>NAB ETUAFUL</title>
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100&display=swap" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-firestore.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="nab.css">
+    <link rel="stylesheet" href="xclusives.css">
+    <link rel="stylesheet" href="hidescrolls.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script type="text/javascript" src="cookies/jquery-1.10.2.min.js"></script>
+    <script type="text/javascript" src="cookies/jquery.cookie.js"></script>
+  </head>
+
+  <body>
+
+    <header>
+        <span class="NBFNTS" onclick="home();">
+          <span id="logoweb"> 
+            .</span>
+            <span class="lgtxt1">nab</span><span id="rdd">etuaful</span>
+        </span>
+
+        <input type="checkbox" id="active">
+        <label for="active" class="menu-btn"><span></span></label>
+        <label for="active" class="close"></label>
+
+        <div class="wrapper blckMenu" >
+          <ul>
+            <li><a href="#">real estate</a></li>
+            <li><a href="#">e-commerce</a></li>
+            <li><a href="#">record label</a></li>
+          </ul>
+        </div>
+
+        <div class="menu_bx_cntr">
+          <ul>
+            <li>Real Estate</li>
+            <li>E-commerce</li>
+            <li>Record label</li>
+            <li></li>
+          </ul>
+        </div>
+
+        <div class="contact_bx_menu">
+
+        </div>
+    
+    </header>
+
+    <div class="ldrPage">
+
+      <div id="loaderDefector">
+
+      </div>
+      
+      <span id="vid_loader">
+        <div class="video-container">
+          <video controls autoplay muted loop playsinline class="">
+            <source src="vid2_enhanced_HD.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+      </span>
+    </div>
+
+    <div class="body_1">
+      <div class="login_panel hide">
+        <span class="panel_title">Sign In</span>
+
+        <div class="loginEmail">
+          <label for="email">Email</label>
+          <input type="email " name="email" id="login_email_input">
+          <span class="login_director hide" onclick="move_to_password();">Change password</span>
+
+          <a class="submitEmailBtn btn" onclick="signIn(2);">
+            <span id="next_txt">Next</span>
+            <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+          </a>
+        </div>
+        <div class="loginPassword hide">
+          <label for="password">Password</label>
+          <input type="password" placeholder="" name="password" id="login_password_input">
+          <span class="login_director" onclick="move_to_email();">Change email</span>
+          
+          <a class="submitPasswordBtn allLoginBtns btn" onclick="signIn(3);">
+            <span id="signIn_txt">Sign in</span>
+            <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+          </a>
+        </div>
+        <div class="errorBX">
+          <span class="red-text"></span>
+        </div>
+        <div class="nbx1">
+          <span class="lns left_lns"></span>
+          <span class="nbx1_cmts">Or</span>
+          <span class="lns right_lns"></span>
+        </div>
+        <div class="nbx2 nbx">
+          <a class="createAccountBtn btnCIC btn" onclick="createAccount();">
+            <span class="slc" id="createAcc_txt">Create Account</span>
+          <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+          </a>
+        </div>
+        <br><br>
+        <div class="nbx copyright">
+          <span>nab etuaful © 2026</span>
+          <!-- <span id="copyEntity">Nab Etuaful</span> © <span id="copyYear">2023</span> -->
+        </div>
+        <div class="panelFooter">
+          <a class="">Privacy & Legal</a>
+          <a class="">Contact</a>
+        </div>
+
+      </div>
+
+      <div class="createAccountPage hide">
+        <div class="steps step1">
+          <div class="stp1">
+            <span>Step 1 of 2</span>
+          </div>
+          <br>
+          <div class="stp2 gry1">
+            <span>Create Account</span>
+          </div>
+          <br>
+          <div class="stp3FormGrp">
+            <label>First Name</label>
+            <input type="text" id="first_name_inp">
+          </div>
+          <div class="stp3FormGrp">
+            <label>Last Name</label>
+            <input type="text" id="last_name_inp">
+          </div>
+          <div class="errorBX">
+            <span class="red-text"></span>
+          </div>
+          <br>
+          <div class="stp3_btn">
+            <a class="btn createAccNextBtn" id="create_button" onclick="createAccountGD(1);">
+              <span class="slc">Next</span>
+              <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+            </a>
+          </div>
+        </div>
+        <div class="steps step2 hide">
+          <div class="stp1">
+            <span>Step 2 of 2</span>
+          </div>
+          <br>
+          <div class="stp2">
+            <span>Create Account</span>
+          </div>
+          <br>
+          <div class="stp3FormGrp">
+            <label>Email</label>
+            <input type="text" id="email_inp">
+          </div>
+          <div class="stp3FormGrp">
+            <label>Password</label>
+            <input type="password" id="password_inp">
+          </div>
+          <div class="stp3FormGrp">
+            <label>Confirm Password</label>
+            <input type="password" id="confirm_password_inp">
+          </div>
+          <br>
+          <div class="errorBX">
+            <span class="red-text"></span>
+          </div>
+          <div class="stp3_btn">
+            <a class="btn" onclick="createAccountGD(2);">
+              <span class="slc">Create Account</span>
+              <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+            </a>
+          </div>
+        </div>
+        <br>
+      </div>
+
+      <div class="login">
+        <a class="btn  login_btn" onclick="signIn(1);">
+          <span id="login_txt">Login</span>
+          <i class="fa fa-circle-o-notch fa-spin ldr hide" style="font-size:17px"></i>
+        </a>
+        <a class="btn btn inventory_btn">View Inventory</a>
+      </div>
+    </div>
+
+    <DIV class="body_2 hide">
+      <div class="ACCOUNT">
+        
+        <div class="sde">
+          <div class="topbx1 topbx">
+            <br>
+            <i class="material-icons hide" id="cls">close</i>
+          </div>
+          <div class="avatar">
+            <span>
+
+            </span>
+            <label class="username">James Bond</label>
+          </div>
+          <div class="menus">
+            <ul>
+              <li>
+                <i class="material-icons left">dashboard</i>
+                <span class="menu_name">Dashboard</span>
+              </li>
+              <li>
+                <i class="material-icons left">settings</i>
+                <span class="menu_name">Profile Settings</span>
+              </li>
+              <li>
+                <i class="material-icons left">credit_card</i>
+                <span class="menu_name">Payment Method</span>
+              </li>
+              <li>
+                <i class="material-icons left">celebration</i>
+                <span class="menu_name">Loot Box</span>
+              </li>
+              <li>
+                <i class="material-icons left">timeline</i>
+                <span class="menu_name">Order History</span>
+              </li>
+              <li class="sign_out_menu" onclick="signOut();">
+                <i class="material-icons left">logout</i>
+                <span class="menu_name">Sign Out</span>
+              </li>
+              <li class="hide signOutUI">
+                <i class="fa fa-circle-o-notch fa-spin ldr" style="font-size:17px"></i>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mainContent">
+          <br><br><br>
+          <div class="contentTitle">
+            <span onclick="openDashboardMenu();">Dashboard</span>
+            <br><br>
+            <div class="dashboard_bx_2">
+              <div class="dbx2">
+                <div class="dbx2_img ">
+                  <img src="loulou.png" alt="">
+                </div>
+              </div>
+              <div class="dbx2">
+                <div class="dbx2_img ">
+                  <img src="jemys.png" alt="">
+                </div>
+              </div>
+
+              <div class="dbx2">
+                <div class="dbx2_img ">
+                  <img src="raypet.png" alt="">
+                </div>
+              </div>
+              <div class="dbx2">
+                <div class="dbx2_img ">
+                  <img src="beautyshop.png" alt="">
+                </div>
+              </div>
+              <div class="dbx2">
+                <div class="dbx2_img ">
+                  <img src="beyond.png" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sideMenuControl">
+            <i class="material-icons" onclick="openDashboardMenu();">visibility</i>
+          </div>
+        </div>
+      </div>
+      <div class="sdeBlc">
+
+      </div>
+
+      <div class="PLANS">
+        <div class="planCard hide">
+         
+          <br>
+          <div class="planBX1">
+            NAB ETUAFUL
+          </div>
+          <div class="planBX2">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+              <circle class="path circle" fill="none" stroke="green" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+              <polyline class="path check" fill="none" stroke="green" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+            </svg>
+          </div>
+          <br>
+          <div class="planBX3">
+            <span>Congratulations <span class="user_first_name" id="user_first_name"></span>!</span>
+          </div>
+          <div class="planBX4">
+            <p>
+              As an industry pioneer Nab Etuaful's ambition is to create and support the most advanced and inspiring 
+              softwares in the world. Together. You want a team that feels like family, that can be entrusted to 
+              challenge your imagination and be challenged by you.
+            </p>
+          </div>
+          <div class="planBX5" id="payment_plan">
+            <div class="bx3">
+              <span class="plan_title">
+                basic
+              </span>
+              <span class="plan_description">
+                For small businesses. 
+                (Personal brand, Bloggers, Hobbyist.)
+                We build your vision together and make
+                sure all requirements are met.
+                <div class="planPrice">
+                  <span>$2,000</span>
+                </div>
+              </span>
+              <div class="buyPlanBx">
+                <a class="btn grey">Buy</a>
+              </div>
+            </div>
+            <div class="bx3">
+              <span class="plan_title">
+                pro
+              </span>
+              <span class="plan_description">
+                For medium-sized enterprises. 
+                Creators, Directors, Producers,
+                Entrepreneurs, Designers.
+                <div class="planPrice">
+                  <span>$6,000</span>
+                </div>
+              </span>
+              <div class="buyPlanBx">
+                <a class="btn grey">Buy</a>
+              </div>
+            </div>
+            <div class="bx3">
+              <span class="plan_title">
+                alien pack
+              </span>
+              <span class="plan_description">
+                For big companies. 
+                Unlimited Database
+                <div class="planPrice">
+                  <span>$10,000</span>
+                </div>
+              </span>
+              <div class="buyPlanBx">
+                <a class="btn grey">Buy</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="planBXEntity">
+            <i class="material-icons right" id="close_plan_btn" onclick="closePlans();">close</i>
+          </div>
+        </div>
+      </div>
+    </DIV>
+
+
+
+
+
+    <!--JavaScript at end of body for optimized loading-->
+    
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"></script>
+    
+    <script src="nab.js"></script>
+    <script src="security.js"></script>
+    <script src="js/ldr.js"></script>
+
+  </body>
+
+
+</html>  
